@@ -1,0 +1,28 @@
+(function(root){
+  'use strict';
+  const shortNames={'blueprints-technical':'Blueprints',financial:'Financial',medical:'Medical','pmc-personnel':'PMC personnel',project:'Project',technical:'Technical',test:'Test',user:'User'};
+  function filter(rows,{map,type='all',query='',floor=null,currentOnly=false}){return rows.filter(l=>l.map===map&&(type==='all'||l.type===type)&&(!currentOnly||!l.floor||l.floor===floor)&&`${l.name} ${l.description} ${(l.keys||[]).map(k=>k.name).join(' ')} ${shortNames[l.type]}`.toLowerCase().includes(query.trim().toLowerCase()));}
+  function groups(rows){const result=new Map();for(const row of rows){const key=[row.position.x.toFixed(1),row.position.z.toFixed(1)].join(':');if(!result.has(key))result.set(key,[]);result.get(key).push(row);}return [...result.values()];}
+  if(typeof module==='object'&&module.exports){module.exports={filter,groups};return;}
+  const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const link=u=>{try{const x=new URL(u);return x.protocol==='https:'?esc(x.href):'#';}catch{return '#';}};
+  let catalog,options,error=false;
+  function sourceURL(l){const image=catalog.images.find(i=>i.id===l.image);return `https://tarkov.farm/maps/${encodeURIComponent(l.map)}?location=${encodeURIComponent(l.id)}&view=${encodeURIComponent(image.view)}`;}
+  const floorName=l=>l.map==='icebreaker'&&l.floor==='Ground / main level'?'Infirmary (0)':l.floor;
+  const keys=l=>l.keys.length?`<div class="kord-key-note">◇ Bring: ${l.keys.map(k=>`<a href="${link(k.wiki)}" target="_blank" rel="noopener">${esc(k.name)} ↗</a>`).join(' · ')}</div>`:'';
+  function detail(l){return `<section class="kord-spawn"><span class="kord-badge">▤ ${esc(shortNames[l.type])}${l.floor?' · '+esc(floorName(l)):''}</span><h3>${esc(l.name)}</h3><p>${esc(l.description||'See the source photos for exact placement.')}</p>${keys(l)}<a href="${link(sourceURL(l))}" target="_blank" rel="noopener">Location photos & source ↗</a></section>`;}
+  function popup(rows){return `<div class="kord-popup"><b>KORD Breach · ${rows.length} possible spawn${rows.length===1?'':'s'}</b><p class="kord-spawn-note">Approximate map placement. Check the description and photos for the exact spot. Spawns vary by raid. Recorded during Season 1 (Kord Breach), which has ended; not re-confirmed on 1.4.</p><div class="kord-popup-spawns">${rows.map(detail).join('')}</div></div>`;}
+  function draw(context){if(!context?.map)return;const enabled=$('#kordLayer').checked;$('#kordTools').hidden=!enabled;$('#kordDrawer').hidden=!enabled;
+    if(!catalog){$('#kordTotal').textContent=error?'unavailable':'…';$('#kordSummary').textContent=error?'Document locations could not load. Reload to retry.':'Loading document locations…';return;}
+    const mapId=context.location.normalizedName,all=catalog.locations.filter(l=>l.map===mapId),floor=context.floorIndex<0?(context.location.cfg.layers.find(f=>f.show)?.name||'Ground / main level'):context.location.cfg.layers[context.floorIndex]?.name;
+    const rows=filter(catalog.locations,{map:mapId,type:$('#kordType').value,query:$('#kordSearch').value,floor,currentOnly:$('#kordFloorOnly').checked});
+    $('#kordTotal').textContent=all.length;$('#kordSummary').textContent=`${rows.length} / ${all.length} document spawns${$('#kordFloorOnly').checked?' · current floor (plus unlisted floors)':' · all floors'}`;
+    $('#kordSource').href=all.length?'https://tarkov.farm/maps/'+encodeURIComponent(mapId):'https://tarkov.farm/';
+    if(enabled)for(const cluster of groups(rows)){const l=cluster[0],icon=L.divIcon({className:'kord-marker',html:`<span aria-hidden="true">${cluster.length>1?cluster.length:'▤'}</span>`,iconSize:[20,22],iconAnchor:[10,11]});const marker=L.marker([l.position.z,l.position.x],{icon,title:`KORD: ${l.name}${cluster.length>1?' ('+cluster.length+' spawns)':''}`,keyboard:true,zIndexOffset:100}).bindTooltip(esc(cluster.length>1?`${cluster.length} KORD document spawns · ${l.name}`:`${shortNames[l.type]} · ${l.name}`)).bindPopup(popup(cluster),{maxWidth:340}).addTo(context.markerGroup);marker.kordIds=cluster.map(l=>l.id);}
+    $('#kordList').innerHTML=rows.length?rows.map(l=>`<article class="kord-location">${detail(l)}<button class="kord-locate" data-kord-locate="${esc(l.id)}">Locate on this map ↗</button></article>`).join(''):`<div class="empty"><b>${all.length?'No matching document locations.':'No KORD spawn records for this map.'}</b>${all.length?'Try another type, search, or floor filter.':'The community snapshot covers 12 maps; Terminal and End of the Line have no records.'}</div>`;
+    document.querySelectorAll('[data-kord-locate]').forEach(b=>b.onclick=()=>{const l=catalog.locations.find(l=>l.id===b.dataset.kordLocate);$('#kordLayer').checked=true;options.locate(l);});
+  }
+  async function load(){try{const r=await fetch('kord-docs.json');if(!r.ok)throw Error('data');catalog=await r.json();$('#kordType').innerHTML='<option value="all">All document types</option>'+catalog.documents.map(d=>`<option value="${esc(d.id)}">${esc(shortNames[d.id]||d.name)}</option>`).join('');error=false;options.refresh();}catch{error=true;options.refresh();}}
+  function mount(config){options=config;for(const id of ['kordLayer','kordType','kordFloorOnly'])$('#'+id).onchange=options.refresh;$('#kordSearch').oninput=options.refresh;$('#kordToggle').onclick=()=>{const el=$('#kordList');el.hidden=!el.hidden;$('#kordToggle').setAttribute('aria-expanded',String(!el.hidden));$('#kordToggleText').textContent=el.hidden?'Show spawn list +':'Hide spawn list −';};load();}
+  root.KordDocs={mount,draw};
+})(typeof window==='object'?window:globalThis);

@@ -1,0 +1,38 @@
+:root{--marking-color:#e5a567}
+.q-card.marking-quest{border-color:#87613e;border-left:3px solid var(--marking-color);background:#2b251d}
+.q-card.marking-quest:hover{border-color:var(--marking-color);background:#352c21}
+.q-card.marking-quest.done{background:#222222;border-color:#615c49}
+.marking-badge{display:inline-block;color:#ffc38b;background:#62432966;border:1px solid #9e70464d;border-radius:2px;padding:4px 7px;font-size:10px;margin:0 0 9px;line-height:1.4}
+.quest-legend{display:flex;gap:7px;align-items:center;color:var(--marking-color);font-size:10px;margin:0 0 14px}
+.quest-legend span{color:var(--muted);font-size:10px}
+.mission-panel>.quest-legend{margin:0 17px 12px}
+.card-kit{margin-top:12px;padding-top:10px;border-top:1px solid #60606044}
+.kit-eyebrow{font-size:10px;letter-spacing:0;color:#aeaeae}
+.card-kit ul,.detail-kit ul,.raid-kit ul{list-style:none;padding:0;margin:7px 0 0}
+.kit-row{display:grid;gap:3px;margin:0;padding:5px 0;font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.kit-row>b{font-size:10px;color:var(--gold);font-weight:500}
+.kit-row>span{color:#d2d2d2}
+.kit-row small{color:var(--muted);font-size:10px}
+.kit-row.kit-marker>b{color:#ffc38b}
+.kit-more{display:block;font-size:10px;color:var(--muted);margin-top:6px}
+.raid-kit{border:1px solid #585858;border-radius:2px;background:#1f1f1f;margin:0 0 20px;padding:17px 20px}
+.raid-kit summary{cursor:pointer;color:var(--accent);font-size:13px;line-height:1.8}
+.raid-kit summary small{font-size:10px;font-weight:400;color:var(--muted);margin-left:15px}
+.raid-kit p{color:var(--muted);font-size:10px;line-height:1.8;margin:10px 0}
+.raid-kit-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 22px;max-height:250px;overflow:auto}
+.raid-kit-quest{padding:8px 0;border-top:1px solid var(--line)}
+.raid-kit-quest>button{padding:0;text-align:left;font-size:11px;color:var(--accent);line-height:1.7;text-decoration:underline;text-underline-offset:3px}
+.raid-kit-quest ul{margin:4px 0}
+.detail-kit{border:1px solid #545454;background:#191919;border-radius:2px;padding:17px;margin:20px 0 14px}
+.detail-kit h3{font-size:15px;margin:0;color:var(--accent)}
+.detail-kit h4{font-size:10px;text-transform:uppercase;letter-spacing:0;color:#c0c0c0;margin:19px 0 4px}
+.detail-kit p{font-size:10px;margin:7px 0 0}
+.detail-kit .kit-row{padding:8px 0;border-bottom:1px solid #43434355;font-size:11px}
+.detail-kit .kit-row:last-child{border-bottom:0}
+.detail-kit a{color:#cdcdcd;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.raid-kit{padding:14px}.raid-kit summary small{display:block;margin-left:0}.raid-kit-list{grid-template-columns:1fr}.detail-kit{padding:14px}.card-kit .kit-row{font-size:10px}}
+
+.marker-quest-marking{background:var(--marking-color);transform:rotate(45deg);width:11px;height:11px;box-shadow:0 0 0 1px #e5a56799,0 1px 5px #0009}.map-marking-legend{display:inline-flex;align-items:center;gap:6px;color:var(--marking-color);font-size:10px;white-space:nowrap}.map-marking-legend .dot{background:var(--marking-color);border-radius:0;transform:rotate(45deg)}.map-marking-label{color:var(--marking-color)}.track-btn:disabled,#detailTrack:disabled{opacity:.45;cursor:default}
+
+.map-layers{flex-wrap:wrap}
+.mission-availability{display:grid;gap:7px;margin:12px 18px 7px;font-size:10px;color:var(--muted)}.mission-availability select{width:100%;font-size:11px;padding:10px}.availability-help{font-size:10px;line-height:1.7;color:var(--muted);margin:6px 18px 12px}.availability-badge{color:#b1b1b1;font-size:10px;letter-spacing:.3px}.availability-control{border:1px solid var(--line);padding:14px;margin:18px 0;background:#1d1d1d;border-radius:2px}.availability-control label{display:block;color:var(--accent);font-size:12px;margin-bottom:9px}.availability-control select{width:100%;padding:11px;font-size:12px}.availability-control p{font-size:11px;line-height:1.8;color:var(--muted);margin:10px 0 0}

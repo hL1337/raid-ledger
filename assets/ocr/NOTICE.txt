@@ -1,0 +1,4 @@
+Tesseract.js 6.0.1: https://github.com/naptha/tesseract.js
+Tesseract.js-core 6.0.0: https://github.com/naptha/tesseract.js-core
+English trained data: https://www.npmjs.com/package/@tesseract.js-data/eng/v/1.0.0 (4.0.0_best_int)
+These components are licensed under Apache-2.0; see accompanying LICENSE files.
