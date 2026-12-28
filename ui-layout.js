@@ -1,7 +1,7 @@
 /* Presentation preferences are separate from quest progress and log sync. */
 window.LedgerUI = (() => {
   const key = 'raid-ledger-layout-v1';
-  const layerIds = ['extractLayer', 'cacheLayer', 'questLayer', 'kordLayer', 'highLootLayer', 'bossLayer', 'doorLayer'];
+  const layerIds = ['extractLayer', 'cacheLayer', 'questLayer', 'highLootLayer', 'bossLayer', 'doorLayer'];
   function mount({refresh}) {
     const $ = selector => document.querySelector(selector);
     const all = selector => [...document.querySelectorAll(selector)];

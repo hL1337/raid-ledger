@@ -15,8 +15,8 @@ input[type=checkbox]{appearance:none;flex:none;width:11px!important;height:11px!
 input[type=checkbox]:checked{background:linear-gradient(#4aabf0,#2a7fbf)}
 input[type=checkbox]:hover{filter:brightness(1.2)}
 :is(input,button,select,summary,a):focus-visible{outline:1px solid #7cc4f5;outline-offset:2px}
-:is(.primary,.secondary,.sync-header,.atlas-tools button,.track-btn,.complete-btn,.chip,.layer-presets button,.counter button,.kord-locate,.rail-bottom>button,.import,.hideout-subnav button){background:var(--raised);border:1px solid var(--edge);box-shadow:inset 0 0 0 1px #3f3f3f;border-radius:2px;color:#cfcfcf;font-weight:700}
-:is(.primary,.secondary,.sync-header,.atlas-tools button,.track-btn,.complete-btn,.chip,.layer-presets button,.counter button,.kord-locate,.rail-bottom>button,.import,.hideout-subnav button):hover{background:linear-gradient(#3a3a3a,#2a2a2a);color:#fff}
+:is(.primary,.secondary,.sync-header,.atlas-tools button,.track-btn,.complete-btn,.chip,.layer-presets button,.counter button,.rail-bottom>button,.import,.hideout-subnav button){background:var(--raised);border:1px solid var(--edge);box-shadow:inset 0 0 0 1px #3f3f3f;border-radius:2px;color:#cfcfcf;font-weight:700}
+:is(.primary,.secondary,.sync-header,.atlas-tools button,.track-btn,.complete-btn,.chip,.layer-presets button,.counter button,.rail-bottom>button,.import,.hideout-subnav button):hover{background:linear-gradient(#3a3a3a,#2a2a2a);color:#fff}
 :is(.primary,.track-btn.selected,.chip.active,.settings-footer .dialog-close){background:linear-gradient(#2f80bb,#215f8e);box-shadow:inset 0 0 0 1px #4ba3df;color:#fff}
 .primary:hover,.track-btn.selected:hover{background:linear-gradient(#3890cf,#276da2)}
 .complete-btn.selected{color:var(--green)}
@@ -43,7 +43,7 @@ input[type=checkbox]:hover{filter:brightness(1.2)}
 /* Headings and figures */
 header h1{font:700 14px Verdana,'DejaVu Sans',Tahoma,sans-serif}
 h2,.dialog-content h2,.settings-heading h2,.hideout-toolbar h2,.profit-overview h2,.content-heading h2,#hideoutScanDialog h2{font-size:14px;font-weight:700;letter-spacing:0}
-.q-title,.quest-grid .q-title,.hideout-station h3,.profit-reward h3,.kord-location h3{font-size:12px;font-weight:700}
+.q-title,.quest-grid .q-title,.hideout-station h3,.profit-reward h3{font-size:12px;font-weight:700}
 :is(.value-metrics,.profit-metrics,.hideout-stats) strong,.profit-gain strong{font-size:16px;font-weight:700}
 .head-stats strong{font-size:12px;font-weight:700}
 .step-number{font-size:13px}#mapSelect{font-size:12px}
@@ -54,7 +54,6 @@ h2,.dialog-content h2,.settings-heading h2,.hideout-toolbar h2,.profit-overview 
 .q-card.tracked{border-left:2px solid var(--accent)}
 .q-card.marking-quest,.q-card.marking-quest:hover,.q-card.marking-quest.done{background:#1f1d1b;border-color:#4a3d30;border-left:2px solid var(--marking-color)}
 .value-table th,.hideout-table thead th{background:#242424}
-.kord-tools{background:#1d1d1d}
 dialog{border:1px solid #3d3d3d;border-radius:0;background:var(--surface);box-shadow:0 0 0 1px var(--edge),0 0 0 4px #1f1f1f,0 0 0 5px #353535,0 20px 70px #000}
 dialog::backdrop{background:#000b;backdrop-filter:none}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-tooltip{border-radius:0;border-color:#444}

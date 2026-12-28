@@ -1,0 +1,8 @@
+.season-docs{border-top:1px solid var(--line);padding:14px 16px}
+.season-docs h3{font-size:12px;font-weight:600;margin:0}
+.season-docs ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0;padding:0}
+.season-docs ul:empty{display:none}
+.season-docs li{border:1px solid var(--line);border-radius:2px;background:var(--surface2);padding:6px 9px;font-size:11px;line-height:1.4}
+.season-docs li.unconfirmed{border-style:dashed;background:none;color:var(--muted)}
+.season-docs li small{color:var(--gold);font-size:10px}
+.season-docs p{font-size:11px;line-height:1.7;color:var(--muted);margin:9px 0 0}
