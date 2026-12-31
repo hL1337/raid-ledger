@@ -33,6 +33,14 @@
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{options.notify('Parts checklist could not be saved in this browser.');}};
   const source=o=>o.from==='Flea'?'Flea market':`${o.from} LL${o.level}${o.quest?' · quest unlock':''}`;
   const picture=(url,cls)=>url?`<img class="${cls}" src="${safe(url)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<span class="${cls}"></span>`;
+  // Tile badges: blue changes how the gun fires or aims, green is gear, grey is a core part of the gun.
+  const BADGES={sight:['blue','M8 2v12M2 8h12M8 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z'],muzzle:['blue','M2 6h8v4H2zM10 5h4v6h-4zM4 6v4M7 6v4'],grip:['blue','M3 4h10M6 4v8h4V4'],mount:['green','M2 6h2v-2h2v2h1.5v-2h2v2H11v-2h2v2h1v3H2zM4 9v3h8V9'],magazine:['green','M5 2h6l-1 6 1 6H5L4 8zM5 5h5.5M4.5 8H10M5 11h5.5'],stock:['green','M2 5h5l7-1v8h-3L7 8H2z'],barrel:['grey','M2 7h12v2H2zM2 5.5v5'],part:['grey','M4 4h8v8H4zM4 8h8']};
+  const CART='M1.5 2.5h2l1.7 7h6.6l1.7-5H4.2M6 12.4a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zM11 12.4a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z';
+  const glyph=d=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+  function tile(item,p){
+    const [color,shape]=BADGES[item.kind]||BADGES.part,cart=p.included?'':`<i class="gun-tile-cart${p.offer?'':' none'}">${glyph(CART)}</i>`;
+    return `<span class="gun-tile${item.yellow?' yellow':''}" aria-hidden="true">${picture(item.tile,'gun-tile-image')}<b>${esc(item.shortName||item.name)}</b><i class="gun-tile-kind ${color}">${glyph(shape)}</i>${cart}</span>`;
+  }
   const visible=()=>quests(options.getTasks());
   const isDone=id=>options.getDone().includes(id);
 
@@ -41,14 +49,14 @@
     $('#gunProgress').textContent=`${all.filter(q=>isDone(q.task.id)).length} of ${all.length} done`;
     $('#gunList').innerHTML=list.map(q=>{
       const t=q.task,guns=objectivesOf(t).map(o=>catalog?.items[o.item]?.name||'Weapon'),heading=q.group===group?'':`<h3>${esc(group=q.group)}</h3>`;
-      return `${heading}<button class="gun-row${t.id===selected?' active':''}${isDone(t.id)?' done':''}" data-gun-quest="${esc(t.id)}" aria-pressed="${t.id===selected}">${picture(catalog?.items[objectivesOf(t)[0].item]?.icon,'gun-thumb')}<span><b>${esc(t.name.replace(/^Gunsmith( Master)? - /,''))}</b><small>${esc(guns.length>1?guns.length+' weapons':guns[0])}</small></span>${isDone(t.id)?'<i aria-label="Completed">✓</i>':''}</button>`;
+      return `${heading}<button class="gun-row${t.id===selected?' active':''}${isDone(t.id)?' done':''}" data-gun-quest="${esc(t.id)}" aria-pressed="${t.id===selected}">${picture(catalog?.items[objectivesOf(t)[0].item]?.tile,'gun-thumb')}<span><b>${esc(t.name.replace(/^Gunsmith( Master)? - /,''))}</b><small>${esc(guns.length>1?guns.length+' weapons':guns[0])}</small></span>${isDone(t.id)?'<i aria-label="Completed">✓</i>':''}</button>`;
     }).join('')||'<p class="gun-empty">Every weapon quest is completed.</p>';
   }
   function partRow(p,have){
     const item=catalog.items[p.id]||{name:'Unknown part'},owned=p.included||have.has(p.key);
     const badge=p.need?`<em class="gun-need">${p.need==='part'?'Required':'Required type'}</em>`:'';
     const cost=p.included?'<small>On the gun</small>':p.offer?`<b>${rub(p.offer.price)}</b><small>${esc(source(p.offer))}</small>`:'<b>—</b><small>No price listed</small>';
-    return `<li class="gun-part${owned?' owned':''}" style="--depth:${Math.min(p.depth,4)}"><label><input type="checkbox" data-gun-part="${esc(p.key)}" ${owned?'checked':''} ${p.included?'disabled':''} aria-label="Have ${esc(item.name)}">${picture(item.icon,'gun-icon')}<span class="gun-part-name"><small>${esc(slotName(p.slot))}</small><span>${esc(item.name)}</span>${badge}</span></label><span class="gun-cost">${cost}</span><a href="${safe(item.wiki)}" target="_blank" rel="noopener" aria-label="Wiki: ${esc(item.name)}">↗</a></li>`;
+    return `<li class="gun-part${owned?' owned':''}" style="--depth:${Math.min(p.depth,4)}"><label><input type="checkbox" data-gun-part="${esc(p.key)}" ${owned?'checked':''} ${p.included?'disabled':''} aria-label="Have ${esc(item.name)}">${tile(item,p)}<span class="gun-part-name"><small>${esc(slotName(p.slot))}</small><span>${esc(item.name)}</span>${badge}</span></label><span class="gun-cost">${cost}</span><a href="${safe(item.wiki)}" target="_blank" rel="noopener" aria-label="Wiki: ${esc(item.name)}">↗</a></li>`;
   }
   function renderDetail(q){
     const box=$('#gunDetail');if(!q){box.innerHTML='<p class="gun-empty">Choose a quest from the list.</p>';return;}
