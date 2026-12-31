@@ -41,6 +41,7 @@ input[type=checkbox]:hover{filter:brightness(1.2)}
 .slider output{position:absolute;top:4px;transform:translateX(-50%);font-size:11px;font-weight:700;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 2px #000;pointer-events:none;white-space:nowrap}
 
 /* Headings and figures */
+.gun-title h2{font-size:14px;font-weight:700}.gun-hero h3,.gun-parts-head h3,.gun-target b{font-size:12px;font-weight:700}
 header h1{font:700 14px Verdana,'DejaVu Sans',Tahoma,sans-serif}
 h2,.dialog-content h2,.settings-heading h2,.hideout-toolbar h2,.profit-overview h2,.content-heading h2,#hideoutScanDialog h2{font-size:14px;font-weight:700;letter-spacing:0}
 .q-title,.quest-grid .q-title,.hideout-station h3,.profit-reward h3{font-size:12px;font-weight:700}
@@ -49,7 +50,7 @@ h2,.dialog-content h2,.settings-heading h2,.hideout-toolbar h2,.profit-overview 
 .step-number{font-size:13px}#mapSelect{font-size:12px}
 
 /* Cards */
-:is(.q-card,.loot-card,.hideout-station,.profit-card,.value-overview,.profit-overview,.value-health,.hideout-stats,.raid-kit,.detail-kit,.availability-control,.sync-health,.profit-settings,.value-table-wrap,.hideout-table-wrap){background:#1d1d1d;border:1px solid #363636;border-radius:0;box-shadow:0 0 0 1px var(--edge)}
+:is(.q-card,.loot-card,.hideout-station,.profit-card,.value-overview,.profit-overview,.value-health,.hideout-stats,.raid-kit,.detail-kit,.availability-control,.sync-health,.profit-settings,.value-table-wrap,.hideout-table-wrap,.gun-panel,.gun-detail){background:#1d1d1d;border:1px solid #363636;border-radius:0;box-shadow:0 0 0 1px var(--edge)}
 .q-card:hover{background:#232323;border-color:#4a4a4a}
 .q-card.tracked{border-left:2px solid var(--accent)}
 .q-card.marking-quest,.q-card.marking-quest:hover,.q-card.marking-quest.done{background:#1f1d1b;border-color:#4a3d30;border-left:2px solid var(--marking-color)}
